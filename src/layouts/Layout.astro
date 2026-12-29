@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import { withBase } from '../data/ducks';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Anatidae — La Historia Extraordinaria de los Patos',
+  description = 'Un recorrido visual e interactivo por 68 millones de años de evolución, cultura e historia de los patos. Construido con Astro y Tailwind CSS.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <!-- Editorial Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-cream text-ink antialiased selection:bg-ochre-pale selection:text-emerald-deep">
+    <!-- Reading progress hairline -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 z-50 h-[3px] w-0 bg-ochre transition-[width] duration-75"
+      aria-hidden="true"
+    ></div>
+
+    <slot />
+
+    <script>
+      // Scroll progress indicator
+      const progressBar = document.getElementById('scroll-progress');
+      const updateProgress = () => {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = `${percent}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Scroll reveal observer
+      const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

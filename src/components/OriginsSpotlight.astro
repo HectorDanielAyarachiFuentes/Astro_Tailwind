@@ -1,0 +1,85 @@
+---
+import { withBase } from '../data/ducks';
+
+const highlights = [
+  {
+    tag: 'Fósil clave',
+    title: 'La siringe más antigua',
+    text: 'Preservada en tres dimensiones durante millones de años, demostró que el aparato vocal de los patos precedió a la extinción de los dinosaurios no aviares.',
+  },
+  {
+    tag: 'Extinción K–Pg',
+    title: 'Supervivientes natos',
+    text: 'Su dieta flexible, capacidad para bucear y afinidad con entornos acuáticos ayudaron a los ancestros anátidos a cruzar el colapso ecológico de hace 66 millones de años.',
+  },
+  {
+    tag: 'Hoy en día',
+    title: 'Un linaje global',
+    text: 'Habitan en todos los continentes excepto en el interior helado de la Antártida, conectando humedales a través de rutas migratorias de miles de kilómetros.',
+  },
+];
+---
+
+<section id="evolucion" class="bg-emerald-deep py-20 text-cream sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="reveal grid items-center gap-12 lg:grid-cols-12">
+      <!-- Illustration Frame -->
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-3xl border border-cream/15 bg-emerald-mid/50 p-2.5 shadow-2xl">
+          <div class="aspect-[16/10] overflow-hidden rounded-2xl">
+            <img
+              src={withBase('images/vegavis-cretaceous.jpg')}
+              alt="Ilustración naturalista de acuarela mostrando aves acuáticas prehistóricas similares a Vegavis iaai en un lago brumoso del Cretácico"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <p class="mt-3 flex items-center justify-between gap-4 font-mono text-[11px] text-cream/65">
+          <span>Lámina II · Reconstrucción artística</span>
+          <span>Vegavis iaai · Isla Vega (~68 Ma)</span>
+        </p>
+      </div>
+
+      <!-- Editorial Text -->
+      <div class="lg:col-span-5">
+        <span class="font-mono text-xs font-medium tracking-[0.14em] text-ochre-light uppercase">
+          Capítulo II · Origen evolutivo
+        </span>
+        <h2 class="font-editorial mt-3 text-3xl leading-tight font-semibold tracking-tight text-cream sm:text-4xl">
+          Cuando los patos compartían el cielo con los dinosaurios
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-cream/80">
+          Solemos pensar en el pato como una criatura cotidiana de parque, pero su historia es mucho más antigua que los caballos, las ballenas o los primeros primates.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-cream/80">
+          Cuando el asteroide de Chicxulub cambió para siempre el planeta hace 66 millones de años, el linaje de los anátidos ya había encontrado una fórmula maestra: alas eficientes, plumas aislantes y un pico diseñado para aprovechar casi cualquier alimento en el agua.
+        </p>
+
+        <div class="mt-8 inline-flex items-center gap-3 rounded-2xl border border-ochre-light/30 bg-emerald-mid/60 px-4 py-3 text-sm text-ochre-pale">
+          <span class="font-editorial text-2xl font-semibold text-ochre-light">100%</span>
+          <span class="text-xs leading-snug text-cream/85">
+            Cualquier pato moderno que ves en un lago es, literalmente, un dinosaurio terópodo adaptado al agua.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom 3 highlights -->
+    <div class="reveal mt-16 grid gap-8 border-t border-cream/15 pt-10 md:grid-cols-3">
+      {highlights.map((item) => (
+        <div>
+          <span class="font-mono text-[11px] tracking-[0.12em] text-ochre-light uppercase">
+            {item.tag}
+          </span>
+          <h3 class="font-editorial mt-2 text-xl font-semibold text-cream">
+            {item.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/75">
+            {item.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

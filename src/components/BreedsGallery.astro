@@ -1,0 +1,147 @@
+---
+import { DUCK_BREEDS } from '../data/ducks';
+---
+
+<section id="galeria" class="paper-grain py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <!-- Header -->
+    <div class="reveal max-w-2xl">
+      <span class="font-mono text-xs font-medium tracking-[0.14em] text-ochre uppercase">
+        Capítulo III · Retratos y razas
+      </span>
+      <h2 class="font-editorial mt-3 text-3xl leading-tight font-semibold tracking-tight text-emerald-deep sm:text-4xl lg:text-[2.75rem]">
+        Cuatro embajadores inolvidables
+      </h2>
+      <p class="mt-3 text-base text-ink-muted">
+        De la belleza ornamental del Oriente al patito amarillo que ayudó a los oceanógrafos a comprender los mares. Haz clic en cualquier ficha para abrir su expediente naturalista.
+      </p>
+    </div>
+
+    <!-- 2x2 Gallery Grid -->
+    <div class="mt-12 grid gap-8 sm:grid-cols-2">
+      {DUCK_BREEDS.map((duck) => (
+        <article class="reveal group flex flex-col overflow-hidden rounded-3xl border border-rule bg-cream shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-emerald-deep/30 hover:shadow-xl hover:shadow-emerald-deep/8">
+          <div class="relative aspect-[4/3] overflow-hidden bg-parchment">
+            <img
+              src={duck.image}
+              alt={duck.imageAlt}
+              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy"
+            />
+            <span class="absolute top-4 left-4 rounded-full bg-cream/92 px-3 py-1 font-mono text-[10px] font-medium tracking-wider text-emerald-deep uppercase backdrop-blur-xs">
+              {duck.origin}
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <p class="font-mono text-[11px] text-ochre italic">{duck.scientificName}</p>
+            <h3 class="font-editorial mt-1 text-2xl font-semibold text-emerald-deep">
+              {duck.name}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+              {duck.summary}
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              {duck.traits.map((trait) => (
+                <span class="rounded-full border border-rule bg-parchment/70 px-3 py-1 text-xs font-medium text-emerald-deep">
+                  {trait}
+                </span>
+              ))}
+            </div>
+
+            <div class="mt-6 flex items-center justify-between border-t border-rule/80 pt-4">
+              <span class="text-xs text-ink-muted">
+                Peso: <strong class="font-semibold text-ink">{duck.weight}</strong>
+              </span>
+              <button
+                type="button"
+                data-duck-modal-open={duck.id}
+                class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-emerald-deep transition-colors hover:text-ochre"
+              >
+                Ver ficha naturalista
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Native HTML <dialog> modals for zero-dependency crisp inspection -->
+  {DUCK_BREEDS.map((duck) => (
+    <dialog
+      id={`duck-dialog-${duck.id}`}
+      class="m-auto w-[min(92vw,42rem)] overflow-hidden rounded-3xl border border-rule bg-cream p-0 text-ink shadow-2xl backdrop:bg-emerald-deep/65 backdrop:backdrop-blur-xs"
+      aria-labelledby={`dialog-title-${duck.id}`}
+    >
+      <div class="relative aspect-[16/9] bg-parchment">
+        <img src={duck.image} alt={duck.imageAlt} class="h-full w-full object-cover" />
+        <button
+          type="button"
+          data-duck-modal-close
+          class="absolute top-4 right-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-cream/95 text-emerald-deep shadow-md transition-colors hover:bg-emerald-deep hover:text-cream"
+          aria-label="Cerrar ficha"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <p class="font-mono text-[11px] tracking-[0.12em] text-ochre uppercase">
+          Ficha naturalista · {duck.origin}
+        </p>
+        <h3 id={`dialog-title-${duck.id}`} class="font-editorial mt-1 text-3xl font-semibold text-emerald-deep">
+          {duck.name}
+        </h3>
+        <p class="mt-0.5 font-mono text-xs text-ink-muted italic">{duck.scientificName}</p>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">{duck.summary}</p>
+
+        <dl class="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-rule bg-parchment/70 p-4 sm:grid-cols-3">
+          <div>
+            <dt class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Envergadura</dt>
+            <dd class="mt-1 text-sm font-semibold text-emerald-deep">{duck.wingspan}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Peso promedio</dt>
+            <dd class="mt-1 text-sm font-semibold text-emerald-deep">{duck.weight}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Hábitat típico</dt>
+            <dd class="mt-1 text-sm font-semibold text-emerald-deep">{duck.habitat}</dd>
+          </div>
+        </dl>
+
+        <p class="mt-4 text-xs text-ink-muted">
+          <strong class="font-semibold text-ink">Contexto histórico:</strong> {duck.era}
+        </p>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-duck-modal-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.duckModalOpen;
+      const dialog = document.getElementById(`duck-dialog-${id}`) as HTMLDialogElement | null;
+      dialog?.showModal();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog[id^="duck-dialog-"]').forEach((dialog) => {
+    dialog.querySelector('[data-duck-modal-close]')?.addEventListener('click', () => {
+      dialog.close();
+    });
+    // Close when clicking backdrop
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>

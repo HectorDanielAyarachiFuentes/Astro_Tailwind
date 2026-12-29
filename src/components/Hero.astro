@@ -1,0 +1,85 @@
+---
+import { HERO_STATS, withBase } from '../data/ducks';
+---
+
+<section id="inicio" class="paper-grain relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Copy Column -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-rule bg-parchment/90 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-emerald-deep uppercase">
+          <span class="h-2 w-2 rounded-full bg-ochre"></span>
+          Crónica natural · 68 Ma — Hoy
+        </div>
+
+        <h1 class="font-editorial mt-6 text-4xl leading-[1.06] font-semibold tracking-tight text-emerald-deep sm:text-5xl lg:text-[3.75rem]">
+          La historia <span class="font-normal text-ochre italic">extraordinaria</span> de los patos
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          De supervivientes del Cretácico en la Antártida a musas del antiguo Egipto, estrellas animadas y náufragos que cartografiaron los océanos. Un recorrido editorial armado con <strong class="font-semibold text-ink">Astro</strong> y <strong class="font-semibold text-ink">Tailwind CSS</strong>.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#linea-de-tiempo"
+            class="inline-flex items-center gap-2 rounded-full bg-emerald-deep px-6 py-3 text-sm font-semibold text-cream shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-mid hover:shadow-md"
+          >
+            Explorar línea de tiempo
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a
+            href="#astro-tailwind"
+            class="inline-flex items-center gap-2 rounded-full border border-rule bg-cream px-5 py-3 text-sm font-semibold text-emerald-deep transition-colors hover:border-emerald-deep/40 hover:bg-parchment"
+          >
+            ¿Por qué Astro + Tailwind?
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual Column -->
+      <div class="lg:col-span-6">
+        <figure class="relative">
+          <div class="overflow-hidden rounded-3xl border border-rule bg-parchment p-2.5 shadow-xl shadow-emerald-deep/8">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl">
+              <img
+                src={withBase('images/mallard-hero.jpg')}
+                alt="Ánade real macho con cabeza verde esmeralda deslizándose serenamente sobre un estanque brumoso al amanecer"
+                class="h-full w-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-deep/35 via-transparent to-transparent"></div>
+            </div>
+          </div>
+
+          <!-- Museum Specimen Placard -->
+          <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-ink-muted sm:absolute sm:-bottom-5 sm:left-6 sm:mt-0 sm:flex-col sm:items-start sm:gap-0.5 sm:rounded-2xl sm:border sm:border-rule sm:bg-cream/95 sm:px-4 sm:py-3 sm:shadow-lg sm:backdrop-blur-xs">
+            <span class="font-mono text-[10px] tracking-[0.14em] text-ochre uppercase">
+              Lámina I · Especie emblema
+            </span>
+            <span class="font-editorial text-sm font-semibold text-emerald-deep">
+              Ánade Real <span class="font-normal text-ink-muted italic">(Anas platyrhynchos)</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Bottom Key Metrics Strip -->
+    <div class="mt-16 grid grid-cols-2 gap-6 border-t border-rule pt-8 sm:mt-20 sm:grid-cols-4 sm:gap-8">
+      {HERO_STATS.map((stat) => (
+        <div class="flex flex-col">
+          <span class="font-editorial text-3xl font-semibold tracking-tight text-emerald-deep sm:text-4xl">
+            {stat.value}
+          </span>
+          <span class="mt-1 text-xs leading-snug text-ink-muted sm:text-sm">
+            {stat.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-emerald-mid bg-emerald-deep text-cream">
+  <div class="mx-auto max-w-6xl px-6 py-14 sm:py-16">
+    <div class="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+      <div class="max-w-md">
+        <div class="flex items-center gap-3">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-ochre text-emerald-deep">
+            <svg viewBox="0 0 64 64" class="h-6 w-6" fill="none" aria-hidden="true">
+              <path
+                d="M14 40c0-8 7-11 16-11 4 0 7-1 8-4 .8-2.4-.5-5-.5-7.5C37.5 12 42 8 47.5 8c4.4 0 8 3.1 8 7.2 0 1.4-.4 2.7-1.1 3.8l4.6 1.5c1.1.4 1.2 2 .1 2.5L53 25.5c-1.5 6.4-4 14.5-10.5 18.5-7 4.3-18.5 5-24.5 1.5C15.3 44 14 42.2 14 40Z"
+                fill="#113D32"
+              />
+              <circle cx="48.5" cy="14.5" r="2" fill="#FAF7F0" />
+            </svg>
+          </span>
+          <span class="font-editorial text-2xl font-semibold tracking-tight">Anatidae</span>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-cream/75">
+          Una pequeña enciclopedia visual dedicada a los patos, creada para poner a prueba la velocidad, elegancia y simplicidad de <strong class="font-semibold text-cream">Astro</strong> y <strong class="font-semibold text-cream">Tailwind CSS v4</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-start gap-4 md:items-end">
+        <button
+          type="button"
+          data-quack-trigger
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-ochre-light/40 bg-emerald-mid px-5 py-2.5 text-sm font-semibold text-ochre-pale transition-all hover:bg-ochre hover:text-emerald-deep active:scale-95"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+          <span>Un último cuac</span>
+        </button>
+
+        <nav class="flex flex-wrap gap-5 text-xs text-cream/70" aria-label="Enlaces del pie de página">
+          <a href="#inicio" class="transition-colors hover:text-ochre-light">Inicio</a>
+          <a href="#linea-de-tiempo" class="transition-colors hover:text-ochre-light">Línea de tiempo</a>
+          <a href="#evolucion" class="transition-colors hover:text-ochre-light">Evolución</a>
+          <a href="#galeria" class="transition-colors hover:text-ochre-light">Galería</a>
+          <a href="#astro-tailwind" class="transition-colors hover:text-ochre-light">Astro + Tailwind</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col justify-between gap-2 border-t border-cream/12 pt-6 font-mono text-[11px] text-cream/55 sm:flex-row">
+      <span>© {year} Anatidae · Crónica Natural</span>
+      <span>Compilado estáticamente con Astro + Tailwind CSS</span>
+    </div>
+  </div>
+</footer>

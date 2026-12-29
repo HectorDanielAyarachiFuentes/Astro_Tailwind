@@ -1,0 +1,181 @@
+---
+const navLinks = [
+  { href: '#linea-de-tiempo', label: 'Línea de tiempo' },
+  { href: '#evolucion', label: 'Evolución' },
+  { href: '#galeria', label: 'Galería' },
+  { href: '#ciencia', label: 'Curiosidades' },
+  { href: '#astro-tailwind', label: 'Astro + Tailwind' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-rule/80 bg-cream/85 backdrop-blur-md">
+  <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-6">
+    <!-- Brand -->
+    <a
+      href="#inicio"
+      class="group flex items-center gap-3 text-emerald-deep transition-opacity hover:opacity-85"
+      aria-label="Anatidae — Inicio"
+    >
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-deep shadow-xs transition-transform duration-300 group-hover:-rotate-6">
+        <svg viewBox="0 0 64 64" class="h-6 w-6" fill="none" aria-hidden="true">
+          <path
+            d="M14 40c0-8 7-11 16-11 4 0 7-1 8-4 .8-2.4-.5-5-.5-7.5C37.5 12 42 8 47.5 8c4.4 0 8 3.1 8 7.2 0 1.4-.4 2.7-1.1 3.8l4.6 1.5c1.1.4 1.2 2 .1 2.5L53 25.5c-1.5 6.4-4 14.5-10.5 18.5-7 4.3-18.5 5-24.5 1.5C15.3 44 14 42.2 14 40Z"
+            fill="#FAF7F0"
+          />
+          <circle cx="48.5" cy="14.5" r="2" fill="#113D32" />
+          <path d="M53.8 19.3l5.2 1.7c.9.3.9 1.6 0 2l-4.6 2c-1-.9-1.2-3.4-.6-5.7Z" fill="#C88A2B" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-editorial text-lg font-semibold tracking-tight text-emerald-deep">
+          Anatidae
+        </span>
+        <span class="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+          Archivo del pato
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-ink-muted transition-colors hover:text-emerald-deep"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        data-quack-trigger
+        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-emerald-deep/20 bg-parchment px-3.5 py-2 text-xs font-semibold text-emerald-deep transition-all hover:border-emerald-deep hover:bg-emerald-deep hover:text-cream active:scale-95"
+        title="Reproducir un graznido sintetizado con Web Audio API"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <span>Cuac</span>
+      </button>
+
+      <!-- Mobile toggle -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-rule text-emerald-deep transition-colors hover:bg-parchment md:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-nav"
+    class="hidden border-t border-rule bg-cream px-6 py-4 md:hidden"
+    aria-label="Navegación móvil"
+  >
+    <div class="flex flex-col gap-3">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link py-1 text-sm font-medium text-ink transition-colors hover:text-emerald-deep"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileNav.classList.contains('hidden');
+      mobileNav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Delightful Web Audio API synthesized duck quack (zero audio file needed!)
+  let audioCtx: AudioContext | null = null;
+  function playQuack() {
+    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sawtooth';
+    osc2.type = 'triangle';
+
+    // Classic nasal downward glide of a quack
+    osc.frequency.setValueAtTime(640, now);
+    osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+    osc.frequency.exponentialRampToValueAtTime(280, now + 0.24);
+
+    osc2.frequency.setValueAtTime(320, now);
+    osc2.frequency.exponentialRampToValueAtTime(175, now + 0.24);
+
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1100, now);
+    filter.frequency.exponentialRampToValueAtTime(680, now + 0.22);
+    filter.Q.setValueAtTime(3.2, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.16, now + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+    osc.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + 0.27);
+    osc2.stop(now + 0.27);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-quack-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      playQuack();
+      const label = btn.querySelector('span');
+      if (label && !btn.dataset.originalLabel) {
+        btn.dataset.originalLabel = label.textContent ?? 'Cuac';
+      }
+      if (label) {
+        label.textContent = '¡Cuac!';
+        setTimeout(() => {
+          if (btn.dataset.originalLabel) label.textContent = btn.dataset.originalLabel;
+        }, 650);
+      }
+    });
+  });
+</script>
